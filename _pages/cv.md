@@ -63,7 +63,7 @@ author_profile: false
   <div class="cv-publication">
     <h3><a href="{{ publication.paper_url }}">{{ publication.title }}</a>{% if publication.short_name %} ({{ publication.short_name }}){% endif %}</h3>
     <p>{% for publication_author in publication.authors %}{% if publication_author.me %}<strong>{% endif %}{{ publication_author.name }}{% if publication_author.equal %}<sup>*</sup>{% endif %}{% if publication_author.me %}</strong>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-    <p>{{ publication.venue }}</p>
+    <p>{{ publication.venue_html }}</p>
     <ul>
       <li>{{ publication.tldr }}</li>
     </ul>

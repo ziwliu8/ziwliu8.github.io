@@ -10,7 +10,7 @@ redirect_from:
 
 I am a second-year Ph.D. student in the AML Lab at **City University of Hong Kong**, supervised by [Prof. Zhao Xiangyu](https://aml-cityu.github.io/). I earned my bachelor’s degree in Robotics Engineering at Southeast University under the joint supervision of [Prof. Gan Yahui](https://automation.seu.edu.cn/gyh/list.htm) and [Prof. Li Jun](https://automation.seu.edu.cn/lj/list.htm).
 
-My research focuses on recommender systems, information retrieval, and large language models. I have published at AAAI, SIGIR, and KDD. My work has received <a href="{{ site.author.googlescholar | escape }}"><span id="total_cit" aria-live="polite">{{ site.data.scholar.citedby }}</span> citations on Google Scholar</a> as of <time id="citation-date" datetime="{{ site.data.scholar.updated }}">{{ site.data.scholar.updated | slice: 0, 10 }}</time>.
+My research focuses on recommender systems, information retrieval, and large language models. I have published at **AAAI**, **SIGIR**, and **KDD**. My work has received <a href="{{ site.author.googlescholar | escape }}"><span id="total_cit" aria-live="polite">{{ site.data.scholar.citedby }}</span> citations on Google Scholar</a>.
 
 <h1 id="-news">News <small>Scroll for earlier updates ↓</small></h1>
 <div class="news-scroll-shell">

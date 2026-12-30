@@ -1,7 +1,7 @@
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         var scholarId = {{ site.data.scholar.scholar_id | jsonify }};
-        var citationDate = document.getElementById("citation-date");
+        var snapshotUpdated = Date.parse({{ site.data.scholar.updated | jsonify }});
         var cacheKey = Math.floor(Date.now() / 3600000);
         var sources = [
             "https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json?v=" + cacheKey,
@@ -27,17 +27,13 @@
                     var updated = Date.parse(data.updated);
                     if (data.scholar_id !== scholarId || !Number.isSafeInteger(data.citedby) ||
                         data.citedby < 0 || !Number.isFinite(updated) ||
-                        (citationDate && updated < Date.parse(citationDate.dateTime))) {
+                        updated < snapshotUpdated) {
                         throw new Error("Invalid Google Scholar data");
                     }
 
                     var totalCitationEle = document.getElementById("total_cit");
                     if (totalCitationEle) {
                         totalCitationEle.textContent = data.citedby;
-                    }
-                    if (citationDate) {
-                        citationDate.dateTime = data.updated;
-                        citationDate.textContent = new Date(updated).toISOString().slice(0, 10);
                     }
 
                     var citationEles = document.getElementsByClassName("show_paper_citations");

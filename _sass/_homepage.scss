@@ -75,7 +75,6 @@
 }
 
 #total_cit { font-weight: 700; }
-#citation-date { white-space: nowrap; }
 
 $news-background: #f5f5f5;
 .news-scroll-shell {
@@ -226,6 +225,7 @@ $news-background: #f5f5f5;
 .service-grid {
   display: grid;
   gap: 1.5rem;
+  strong { white-space: nowrap; }
 
   @include breakpoint($medium) {
     grid-template-columns: 2fr 1fr;

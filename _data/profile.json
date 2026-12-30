@@ -101,7 +101,7 @@
         {"name": "Xiangyu Zhao"}
       ],
       "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining, ADS Track (KDD), 2026 · CCF-A",
-      "venue_html": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining, ADS Track (KDD), 2026 · <strong>CCF-A</strong>",
+      "venue_html": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining, ADS Track (<strong>KDD</strong>), 2026 · <strong>CCF-A</strong>",
       "paper_url": "https://arxiv.org/abs/2512.10388",
       "code_url": "https://github.com/Applied-Machine-Learning-Lab/KDD26_H2Rec",
       "code_pending": false,
@@ -128,7 +128,7 @@
         {"name": "Xiangyu Zhao"}
       ],
       "venue": "ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR), 2026 · CCF-A",
-      "venue_html": "ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR), 2026 · <strong>CCF-A</strong>",
+      "venue_html": "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR</strong>), 2026 · <strong>CCF-A</strong>",
       "paper_url": "https://arxiv.org/abs/2511.19931",
       "code_url": "https://github.com/Applied-Machine-Learning-Lab/SIGIR26_LLM-EDT",
       "code_pending": false,
@@ -155,7 +155,7 @@
         {"name": "Xiangyu Zhao"}
       ],
       "venue": "AAAI Conference on Artificial Intelligence (AAAI), 2025 · CCF-A",
-      "venue_html": "AAAI Conference on Artificial Intelligence (AAAI), 2025 · <strong>CCF-A</strong>",
+      "venue_html": "AAAI Conference on Artificial Intelligence (<strong>AAAI</strong>), 2025 · <strong>CCF-A</strong>",
       "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/view/33336",
       "code_url": "https://github.com/ziwliu8/SIGMA",
       "code_pending": false,
@@ -177,24 +177,24 @@
     }
   ],
   "honors": [
-    {"date": "2026.06", "title": "KDD 2026 Student Travel Award and Volunteer"},
-    {"date": "2025.01", "title": "AAAI 2025 Travel Award and Volunteer"},
-    {"date": "2024.12", "title": "Silver Medal, Kaggle LLM Prompt Recovery (44/2,175)"},
-    {"date": "2023.06", "title": "Excellent Graduation Project, Southeast University"}
+    {"date": "2026.06", "title": "<strong>KDD 2026</strong> Student Travel Award and Volunteer"},
+    {"date": "2025.01", "title": "<strong>AAAI 2025</strong> Travel Award and Volunteer"},
+    {"date": "2024.12", "title": "<strong>Silver Medal</strong>, Kaggle LLM Prompt Recovery (44/2,175)"},
+    {"date": "2023.06", "title": "<strong>Excellent Graduation Project</strong>, Southeast University"}
   ],
   "service": [
     {
       "category": "Conferences",
       "items": [
-        "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2027), ADS Track",
-        "ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2027), Reviewer",
-        "ACM Web Conference (WWW 2027), Reviewer",
-        "AAAI Conference on Artificial Intelligence (AAAI 2027), Main Track",
-        "ACM International Conference on Multimedia (MM 2026), Main and DB Tracks",
-        "ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2026)",
-        "AAAI Conference on Artificial Intelligence (AAAI 2026), Main and AIA Tracks",
-        "ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2025)",
-        "ACM Conference on Recommender Systems (RecSys 2025)"
+        "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2027</strong>), Reviewer",
+        "ACM Web Conference (<strong>WWW 2027</strong>), Reviewer",
+        "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (<strong>KDD 2027</strong>), ADS Track",
+        "AAAI Conference on Artificial Intelligence (<strong>AAAI 2027</strong>), Main Track",
+        "ACM International Conference on Multimedia (<strong>MM 2026</strong>), Main and DB Tracks",
+        "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2026</strong>)",
+        "AAAI Conference on Artificial Intelligence (<strong>AAAI 2026</strong>), Main and AIA Tracks",
+        "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2025</strong>)",
+        "ACM Conference on Recommender Systems (<strong>RecSys 2025</strong>)"
       ]
     },
     {
