@@ -188,21 +188,21 @@
       "items": [
         "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2027</strong>), Reviewer",
         "ACM Web Conference (<strong>WWW 2027</strong>), Reviewer",
-        "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (<strong>KDD 2027</strong>), ADS Track",
-        "AAAI Conference on Artificial Intelligence (<strong>AAAI 2027</strong>), Main Track",
-        "ACM International Conference on Multimedia (<strong>MM 2026</strong>), Main and DB Tracks",
-        "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2026</strong>)",
-        "AAAI Conference on Artificial Intelligence (<strong>AAAI 2026</strong>), Main and AIA Tracks",
-        "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2025</strong>)",
-        "ACM Conference on Recommender Systems (<strong>RecSys 2025</strong>)"
+        "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (<strong>KDD 2027</strong>), Reviewer (ADS Track)",
+        "AAAI Conference on Artificial Intelligence (<strong>AAAI 2027</strong>), Reviewer (Main Track)",
+        "ACM International Conference on Multimedia (<strong>MM 2026</strong>), Reviewer (Main and DB Tracks)",
+        "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2026</strong>), Reviewer",
+        "AAAI Conference on Artificial Intelligence (<strong>AAAI 2026</strong>), Reviewer (Main and AIA Tracks)",
+        "ACM SIGIR Conference on Research and Development in Information Retrieval (<strong>SIGIR 2025</strong>), Reviewer",
+        "ACM Conference on Recommender Systems (<strong>RecSys 2025</strong>), Reviewer"
       ]
     },
     {
       "category": "Journals",
       "items": [
-        "IEEE Transactions on Knowledge and Data Engineering (TKDE)",
-        "ACM Transactions on Knowledge Discovery from Data (TKDD)",
-        "ACM Transactions on Information Systems (TOIS)"
+        "IEEE Transactions on Knowledge and Data Engineering (<strong>TKDE</strong>)",
+        "ACM Transactions on Knowledge Discovery from Data (<strong>TKDD</strong>)",
+        "ACM Transactions on Information Systems (<strong>TOIS</strong>)"
       ]
     }
   ],
