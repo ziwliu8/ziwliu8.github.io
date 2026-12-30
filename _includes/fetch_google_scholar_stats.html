@@ -1,5 +1,7 @@
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        var scholarId = {{ site.data.scholar.scholar_id | jsonify }};
+        var citationDate = document.getElementById("citation-date");
         var cacheKey = Math.floor(Date.now() / 3600000);
         var sources = [
             "https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json?v=" + cacheKey,
@@ -12,7 +14,9 @@
                 return;
             }
 
-            fetch(sources[index], { cache: "no-store" })
+            var controller = new AbortController();
+            var timeout = setTimeout(function () { controller.abort(); }, 5000);
+            fetch(sources[index], { cache: "no-store", signal: controller.signal })
                 .then(function (response) {
                     if (!response.ok) {
                         throw new Error("HTTP " + response.status);
@@ -20,27 +24,25 @@
                     return response.json();
                 })
                 .then(function (data) {
-                    if (!Number.isInteger(data.citedby) || !data.publications) {
+                    var updated = Date.parse(data.updated);
+                    if (data.scholar_id !== scholarId || !Number.isSafeInteger(data.citedby) ||
+                        data.citedby < 0 || !Number.isFinite(updated) ||
+                        (citationDate && updated < Date.parse(citationDate.dateTime))) {
                         throw new Error("Invalid Google Scholar data");
                     }
 
                     var totalCitationEle = document.getElementById("total_cit");
                     if (totalCitationEle) {
-                        var displayedCitation = Number.parseInt(
-                            totalCitationEle.textContent,
-                            10
-                        );
-                        if (!Number.isInteger(displayedCitation) || data.citedby >= displayedCitation) {
-                            totalCitationEle.textContent = data.citedby;
-                            if (data.updated) {
-                                totalCitationEle.title = "Last updated: " + data.updated;
-                            }
-                        }
+                        totalCitationEle.textContent = data.citedby;
+                    }
+                    if (citationDate) {
+                        citationDate.dateTime = data.updated;
+                        citationDate.textContent = new Date(updated).toISOString().slice(0, 10);
                     }
 
                     var citationEles = document.getElementsByClassName("show_paper_citations");
                     Array.prototype.forEach.call(citationEles, function (element) {
-                        var publication = data.publications[element.getAttribute("data")];
+                        var publication = (data.publications || {})[element.getAttribute("data")];
                         if (publication && Number.isInteger(publication.num_citations)) {
                             element.textContent = "| Citations: " + publication.num_citations;
                         }
@@ -48,7 +50,8 @@
                 })
                 .catch(function () {
                     loadCitationData(index + 1);
-                });
+                })
+                .finally(function () { clearTimeout(timeout); });
         }
 
         loadCitationData(0);

@@ -12,7 +12,7 @@ redirect_from:
 
 Currently, I am a second-year Ph.D. student in the *AML Lab* at ***City University of Hong Kong***, supervised by <a href='https://aml-cityu.github.io/'>Prof. Zhao Xiangyu</a>. Before this, I earned my Bachelor's degree in Robotics Engineering from Southeast University, where <a href='https://automation.seu.edu.cn/gyh/list.htm'><strong><em>Prof. Gan Yahui</em></strong></a> and <a href='https://automation.seu.edu.cn/lj/list.htm'><strong><em>Prof. Li Jun</em></strong></a> co-supervised me.
 
-My research interests include Recommender Systems, Information Retrieval, and Large Language Models. I have published several papers at top international AI conferences, with <a href='https://scholar.google.com/citations?user=_H3nmDQAAAAJ&hl=zh-CN'><span id="total_cit" aria-live="polite">103</span> total Google Scholar citations</a>.
+My research interests include Recommender Systems, Information Retrieval, and Large Language Models. I have published several papers at top international AI conferences. My work has received <a href="{{ site.author.googlescholar | escape }}"><span id="total_cit" aria-live="polite">{{ site.data.scholar.citedby }}</span> citations on Google Scholar</a> as of <time id="citation-date" datetime="{{ site.data.scholar.updated }}">{{ site.data.scholar.updated | slice: 0, 10 }}</time>.
 
 # 🔥 News
 <p class="news-scroll-hint">Latest updates · scroll for earlier news ↓</p>
@@ -27,6 +27,7 @@ My research interests include Recommender Systems, Information Retrieval, and La
 </div>
 
 # 📝 First/Co-first Author Publications
+{: #publications}
 
 <div class="publication-list">
   {% for publication in site.data.profile.publications %}
@@ -64,6 +65,7 @@ My research interests include Recommender Systems, Information Retrieval, and La
 {% endfor %}
 
 # 🏷️ Service
+{: #service}
 <div class="compact-section service-grid">
   {% for service_group in site.data.profile.service %}
   <div>

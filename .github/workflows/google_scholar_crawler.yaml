@@ -25,7 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        continue-on-error: true
         with:
           ref: google-scholar-stats
           path: google_scholar_crawler/previous
@@ -34,6 +33,11 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: google_scholar_crawler/requirements.txt
+      - name: Check citation parsing
+        working-directory: google_scholar_crawler
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          python -m unittest
       - name: Fetch Google Scholar citations
         id: fetch
         working-directory: google_scholar_crawler
@@ -42,34 +46,37 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           PREVIOUS_STATS_PATH: previous/gs_data.json
         run: |
-          python -m pip install --disable-pip-version-check -r requirements.txt
-          set +e
-          python main.py
-          status=$?
-          if [ "$status" -eq 2 ]; then
+          status=0
+          python main.py || status=$?
+          if [ "$status" -eq 1 ] || [ "$status" -eq 2 ]; then
             echo "HTTP backends were blocked; trying a real browser"
             python -m pip install --disable-pip-version-check playwright
             python -m playwright install --with-deps chromium
-            python main.py --browser
-            status=$?
+            status=0
+            python main.py --browser || status=$?
           fi
-          set -e
-          if [ "$status" -eq 1 ]; then
-            echo "Citation fetch failed and no previous snapshot is available"
-            exit 1
+          if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
+            exit "$status"
           fi
-          python -m json.tool results/gs_data.json >/dev/null
+          jq -r '"Google Scholar: \(.citedby) citations as of \(.updated) via \(.source)"' results/gs_data.json >> "$GITHUB_STEP_SUMMARY"
           echo "status=$status" >> "$GITHUB_OUTPUT"
       - name: Publish citation data
         if: steps.fetch.outputs.status == '0'
-        working-directory: google_scholar_crawler/results
+        working-directory: google_scholar_crawler/previous
         run: |
-          git init
+          cp ../results/gs_data.json ../results/gs_data_shieldsio.json .
           git config --local user.name "${GITHUB_ACTOR}"
           git config --local user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
-          git add *.json
+          git add gs_data.json gs_data_shieldsio.json
           git commit -m "Update citation data"
-          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:google-scholar-stats --force
+          git push origin HEAD:google-scholar-stats
       - name: Keep previous citation snapshot
         if: steps.fetch.outputs.status == '2'
-        run: echo "Google Scholar is still blocking GitHub Actions; the homepage will keep the last successful citation snapshot."
+        working-directory: google_scholar_crawler
+        run: |
+          updated=$(jq -r '.updated' results/gs_data.json)
+          echo "::warning::Google Scholar refresh failed. Keeping the snapshot from $updated."
+          if (( $(date +%s) - $(date -d "$updated" +%s) > 7 * 86400 )); then
+            echo "::error::No fresh Google Scholar data for over a week."
+            exit 1
+          fi

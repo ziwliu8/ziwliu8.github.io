@@ -2,12 +2,14 @@ import argparse
 import json
 import os
 import random
+import re
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -41,6 +43,14 @@ FAIL_EXIT = 1
 def as_int(value) -> int:
     digits = "".join(character for character in str(value or "") if character.isdigit())
     return int(digits) if digits else 0
+
+
+def citation_total(value) -> int:
+    # Missing metrics must not be published as a fresh zero.
+    text = str(value).strip()
+    if not re.fullmatch(r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)", text):
+        raise ValueError("Invalid all-time Google Scholar citation count")
+    return int(text.replace(",", ""))
 
 
 def browser_headers() -> dict:
@@ -84,13 +94,17 @@ def parse_profile_html(html: str, source: str) -> dict:
 
     soup = BeautifulSoup(html, "html.parser")
     name_node = soup.select_one("#gsc_prf_in")
-    metric_rows = soup.select("#gsc_rsb_st tbody tr")
     metrics = [
-        [as_int(cell.get_text(" ", strip=True)) for cell in row.select("td.gsc_rsb_std")]
-        for row in metric_rows
+        [cell.get_text(strip=True) for cell in row.select("td.gsc_rsb_std")]
+        for row in soup.select("#gsc_rsb_st tbody tr")
     ]
     if name_node is None or not metrics or not metrics[0]:
         raise RuntimeError("Citation metrics were missing from the profile")
+
+    def optional_metric(row: int, column: int) -> int | None:
+        if row >= len(metrics) or column >= len(metrics[row]):
+            return None
+        return as_int(metrics[row][column])
 
     publications = {}
     for row in soup.select(".gsc_a_tr"):
@@ -119,16 +133,27 @@ def parse_profile_html(html: str, source: str) -> dict:
     return {
         "scholar_id": SCHOLAR_ID,
         "name": name_node.get_text(" ", strip=True),
-        "citedby": metrics[0][0],
-        "citedby5y": metrics[0][1] if len(metrics[0]) > 1 else None,
-        "hindex": metrics[1][0] if len(metrics) > 1 else None,
-        "hindex5y": metrics[1][1] if len(metrics) > 1 and len(metrics[1]) > 1 else None,
-        "i10index": metrics[2][0] if len(metrics) > 2 else None,
-        "i10index5y": metrics[2][1] if len(metrics) > 2 and len(metrics[2]) > 1 else None,
+        "citedby": citation_total(metrics[0][0]),
+        "citedby5y": optional_metric(0, 1),
+        "hindex": optional_metric(1, 0),
+        "hindex5y": optional_metric(1, 1),
+        "i10index": optional_metric(2, 0),
+        "i10index5y": optional_metric(2, 1),
         "publications": publications,
         "updated": datetime.now(timezone.utc).isoformat(),
         "source": source,
     }
+
+
+def fetch_public_profile() -> dict:
+    # The public profile can be available even when the list_works request fails.
+    query = urlencode({"user": SCHOLAR_ID, "hl": "en", "pagesize": 100})
+    url = f"{HOSTS[0]}{PROFILE_PATH}?{query}"
+    html = subprocess.check_output(
+        ["curl", "--fail", "--silent", "--show-error", "--location", "--max-time", "15", url],
+        encoding="utf-8", errors="replace",
+    )
+    return parse_profile_html(html, "PUBLIC_PROFILE")
 
 
 def fetch_html_with_requests(url: str) -> str:
@@ -236,7 +261,7 @@ def fetch_profile_serpapi() -> dict:
     return {
         "scholar_id": SCHOLAR_ID,
         "name": author.get("name") or "Ziwei Liu",
-        "citedby": as_int(citedby),
+        "citedby": citation_total(citedby),
         "citedby5y": as_int(citedby5y) if citedby5y is not None else None,
         "hindex": as_int(hindex) if hindex is not None else None,
         "hindex5y": as_int(hindex5y) if hindex5y is not None else None,
@@ -314,36 +339,22 @@ def load_previous_profile() -> dict | None:
         try:
             with path.open(encoding="utf-8") as infile:
                 previous = json.load(infile)
-            if isinstance(previous.get("citedby"), int):
-                return previous
-        except (OSError, json.JSONDecodeError, TypeError):
+            validate_profile(previous)
+            return previous
+        except (OSError, ValueError, TypeError):
             continue
     return None
 
 
-def merge_profiles(current: dict, previous: dict | None) -> dict:
-    if previous is None:
-        return current
-
-    merged = dict(current)
-    merged["citedby"] = max(as_int(current.get("citedby")), as_int(previous.get("citedby")))
-    publications = dict(previous.get("publications") or {})
-    for publication_id, publication in (current.get("publications") or {}).items():
-        previous_publication = publications.get(publication_id) or {}
-        merged_publication = dict(publication)
-        merged_publication["num_citations"] = max(
-            as_int(publication.get("num_citations")),
-            as_int(previous_publication.get("num_citations")),
-        )
-        publications[publication_id] = merged_publication
-    merged["publications"] = publications
-    return merged
-
-
 def validate_profile(author: dict) -> None:
-    if not isinstance(author.get("citedby"), int):
+    if not isinstance(author, dict) or type(author.get("citedby")) is not int or author["citedby"] < 0:
         raise ValueError("Google Scholar response did not contain an integer citedby value")
-    if author.get("scholar_id") not in (None, SCHOLAR_ID):
+    publications = author.get("publications")
+    if not isinstance(publications, dict) or not publications:
+        raise ValueError("Missing Google Scholar publications")
+    if author.get("scholar_id") != SCHOLAR_ID or any(
+        not key.startswith(f"{SCHOLAR_ID}:") for key in publications
+    ):
         raise ValueError("Google Scholar returned a different author profile")
 
 
@@ -370,6 +381,7 @@ def http_backends():
         backends.append(("serpapi", fetch_profile_serpapi, 25))
     backends.extend(
         [
+            ("public_profile", fetch_public_profile, 20),
             ("direct", fetch_profile_direct, 25),
             ("curl_cffi", fetch_profile_curl_cffi, 25),
         ]
@@ -417,22 +429,25 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-if __name__ == "__main__":
-    args = parse_args()
-    previous = load_previous_profile()
+def refresh(use_browser: bool) -> int:
     try:
-        profile = merge_profiles(fetch_profile(use_browser=args.browser), previous)
-        write_results(profile)
-        sys.exit(SUCCESS_EXIT)
+        # Scholar may merge or remove records, so even a lower total can be current.
+        profile = fetch_profile(use_browser)
     except Exception as error:
         print(f"Fresh Google Scholar fetch failed: {error}", flush=True)
+        previous = load_previous_profile()
         if previous is None:
-            sys.exit(FAIL_EXIT)
-        previous = dict(previous)
+            return FAIL_EXIT
         previous["source"] = "PREVIOUS"
         write_results(previous)
         print(
             f"Reusing previous citation snapshot with {previous['citedby']} citations",
             flush=True,
         )
-        sys.exit(STALE_EXIT)
+        return STALE_EXIT
+    write_results(profile)
+    return SUCCESS_EXIT
+
+
+if __name__ == "__main__":
+    sys.exit(refresh(parse_args().browser))
