@@ -1,45 +1,21 @@
-<!-- 访问者地图配置 -->
 <script>
-// 访问者地图配置选项
 window.VisitorMapConfig = {
-  // 地图设置
   map: {
-    center: [20, 0], // 地图中心点 [纬度, 经度]
-    zoom: 2,         // 初始缩放级别
-    minZoom: 1,      // 最小缩放级别
-    maxZoom: 10,     // 最大缩放级别
-    scrollWheelZoom: false, // 禁用滚轮缩放
-    touchZoom: true  // 启用触摸缩放
+    center: [23, 0],
+    zoomSnap: 0,
+    maxZoom: 18,
+    scrollWheelZoom: false,
+    boxZoom: false,
+    maxBounds: [[-85, -180], [85, 180]]
   },
-  
-  // 数据设置
   data: {
     apiUrl: "https://ziwliu8-visitor-stats.ziwliu8.workers.dev",
-    updateInterval: 5 * 60 * 1000 // 更新间隔（毫秒）
+    updateInterval: 5 * 60 * 1000
   },
-  
-  // 样式设置
-  style: {
-    colors: {
-      low: '#74b9ff',    // 低访问量颜色
-      medium: '#fd79a8', // 中等访问量颜色
-      high: '#e17055',   // 高访问量颜色
-      current: '#667eea' // 当前用户颜色
-    },
-    markerSizes: {
-      low: 6,     // 低访问量标记大小
-      medium: 8,  // 中等访问量标记大小
-      high: 12    // 高访问量标记大小
-    }
-  },
-  
-  // 显示设置
-  display: {
-    showStats: true,           // 显示统计信息
-    showRecentVisitors: true,  // 显示最近访问者
-    showLegend: true,          // 显示图例
-    animateMarkers: true,      // 动画效果
-    showCurrentUser: true      // 高亮当前用户
+  markers: {
+    low: { fillColor: '#789597', radius: 3 },
+    medium: { fillColor: '#456e78', radius: 4.5 },
+    high: { fillColor: '#254d5a', radius: 6 }
   }
 };
 </script>

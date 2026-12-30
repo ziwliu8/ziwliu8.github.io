@@ -60,6 +60,8 @@
     {
       "key": "comeir",
       "image": "/images/publications/comeir.png",
+      "image_width": 1520,
+      "image_height": 1205,
       "image_alt": "Overview of the ComeIR framework",
       "caption": "ComeIR reconstructs item-aware inputs and restores token-level evidence with dual-level conditional memory.",
       "title": "Conditional Memory Enhanced Item Representation for Generative Recommendation",
@@ -81,6 +83,8 @@
     {
       "key": "h2rec",
       "image": "/images/publications/h2rec.png",
+      "image_width": 1024,
+      "image_height": 759,
       "image_alt": "Overview of the H2Rec framework",
       "caption": "H²Rec harmonizes multi-granular Semantic IDs with unique collaborative Hash IDs through dual-branch modeling.",
       "title": "The Best of Both Worlds: Harmonizing Semantic and Hash IDs for Sequential Recommendation",
@@ -106,6 +110,8 @@
     {
       "key": "llm-edt",
       "image": "/images/publications/llm-edt.png",
+      "image_width": 985,
+      "image_height": 717,
       "image_alt": "Overview of the LLM-EDT framework",
       "caption": "LLM-EDT couples transferable item augmentation, dual-phase training, and domain-aware user profiling.",
       "title": "LLM-EDT: Large Language Models Enhanced Cross-domain Sequential Recommendation with Dual-phase Training",
@@ -131,6 +137,8 @@
     {
       "key": "sigma",
       "image": "/images/publications/sigma.png",
+      "image_width": 829,
+      "image_height": 316,
       "image_alt": "Overview of the SIGMA framework",
       "caption": "SIGMA enhances Mamba with partial bidirectional modeling, selective gating, and short-term feature extraction.",
       "title": "SIGMA: Selective Gated Mamba for Sequential Recommendation",

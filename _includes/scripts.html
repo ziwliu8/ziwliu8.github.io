@@ -1,4 +1,32 @@
 <script src="assets/js/main.min.js"></script>
+<script>
+  // Use native fragment navigation so the sticky header's scroll margin applies.
+  jQuery(function ($) {
+    $('#site-nav a').off('click.smoothscroll');
+  });
+  const nav = document.getElementById('site-nav');
+  const toggle = nav.querySelector('button');
+  const more = document.getElementById('more-sections');
+  function closeMenu() {
+    more.classList.add('hidden');
+    toggle.classList.remove('close');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', function (event) {
+    if (toggle.contains(event.target)) {
+      toggle.setAttribute('aria-expanded', String(!more.classList.contains('hidden')));
+    } else {
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !more.classList.contains('hidden')) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+</script>
+{% include visitor-map-config.html %}
 <script src="assets/js/visitor-tracker.js"></script>
 <script src="assets/js/visitor-map.js"></script>
 
